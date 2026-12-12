@@ -14,6 +14,12 @@ test('parseJsonl skips blank lines and counts malformed rows', () => {
   assert.equal(parsed.malformedLines, 1);
 });
 
+test('parseJsonl counts non-object JSON values', () => {
+  const parsed = parseJsonl('42\n["a"]\n{"text":"ok"}\n');
+  assert.equal(parsed.records.length, 1);
+  assert.equal(parsed.malformedLines, 2);
+});
+
 test('extractLabels handles strings, arrays, and empty values', () => {
   assert.deepEqual(extractLabels(' good '), ['good']);
   assert.deepEqual(extractLabels(['a', 'b']), ['a', 'b']);
